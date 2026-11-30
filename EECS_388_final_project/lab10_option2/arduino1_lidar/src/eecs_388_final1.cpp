@@ -65,9 +65,7 @@ while( 1 )
             uint8_t distL = ser_read();// Read distance low byte
             uint8_t distH = ser_read();// Read distance high byte
 
-
-
-            dist = distL | (distH << 8);// Combine into one 16 byte value
+            dist = distL | (distH << 8);// Combine into one 16 bit value
 
             if (dist <= 60) {
                 ser_write('X'); // Flashing Red

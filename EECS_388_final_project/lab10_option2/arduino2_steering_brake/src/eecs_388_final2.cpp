@@ -309,7 +309,7 @@ static void steering(int pos)
     // Calculates pulse width
     uint32_t pulse = SERVO_PULSE_MIN + ((uint32_t) pos * (SERVO_PULSE_MAX - SERVO_PULSE_MIN)) / MAX_ANGLE;
 
-    // Calculate timer ticks
+    // Set COMPB register to control HIGH pulse duration
     OCR1B = pulse / 4;
 
 }
@@ -320,9 +320,7 @@ static void temp_sensor(){
 
   uint16_t ut = read_temperature_adc();
 
-
   int32_t temperature = get_true_temperature(ut);
-
 
   // Temperature goes above 22C sets the LED to red for a warning
   if(temperature >= 220){
@@ -394,6 +392,7 @@ auto_brake();
 //  Task-4:
 steering(angle_values[angle_index]);
 
+// Task-5
 temp_sensor();
 }
 
