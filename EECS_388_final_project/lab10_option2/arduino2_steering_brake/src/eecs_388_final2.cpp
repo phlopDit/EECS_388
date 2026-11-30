@@ -306,7 +306,7 @@ static void steering(int pos)
     // Your code goes here (Use Lab 05 for reference)
     // Check the project document to understand the task
 
-    // Calculates pulse width
+    // Use steering angle to calculate pulse width 
     uint32_t pulse = SERVO_PULSE_MIN + ((uint32_t) pos * (SERVO_PULSE_MAX - SERVO_PULSE_MIN)) / MAX_ANGLE;
 
     // Set COMPB register to control HIGH pulse duration
